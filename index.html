@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+<meta name="theme-color" content="#C9A227" />
+<meta name="description" content="تكوين الإبداع - منصة الإعلانات المتخصصة للمصممين والمصورين" />
+
+<title>تكوين الإبداع — للمصورين والمصممين</title>
+
+<!-- Open Graph -->
+<meta property="og:title" content="تكوين الإبداع - للمصممين والمصورين" />
+<meta property="og:description" content="منصة الإعلانات المتخصصة" />
+<meta property="og:image" content="https://i.imgur.com/CW14HsP.png" />
+<meta property="og:type" content="website" />
+
+<!-- Favicon -->
+<link id="favicon" rel="icon" type="image/png" href="https://i.imgur.com/CW14HsP.png" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet" />
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Tabler Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+
+<!-- Firebase compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+<style>
+/* ==========================================================================
+   تكوين الإبداع — Multi-Theme Design System
+   ========================================================================== */
+
+/* ---------- ثيم 1: الذهبي الكلاسيكي (افتراضي) ---------- */
+:root,
+body.theme-gold {
+  --primary:       #C9A227;
+  --primary-light: #F5D76E;
+  --primary-mid:   #E8C547;
+  --primary-deep:  #A8851C;
+  --primary-soft:  rgba(201, 162, 39, 0.08);
+  --primary-shadow:rgba(201, 162, 39, 0.25);
+
+  --bg:            #FDFBF5;
+  --bg-soft:       #F5F1E8;
+  --bg-card:       #FFFFFF;
+  --surface-glass: rgba(253, 251, 245, 0.75);
+
+  --text:          #0A0A0A;
+  --text-soft:     #1A1A1A;
+  --text-muted:    #4A4A4A;
+
+  --border:        rgba(201, 162, 39, 0.18);
+  --hairline:      rgba(201, 162, 39, 0.35);
+
+  --whatsapp:      #25D366;
+  --whatsapp-dark: #128C7E;
+  --danger:        #c92a2a;
+
+  --shadow-sm: 0 2px 8px rgba(10,10,10,0.04);
+  --shadow-md: 0 8px 24px rgba(201,162,39,0.10);
+  --shadow-lg: 0 20px 50px rgba(201,162,39,0.18);
+}
+
+/* ---------- ثيم 2: الذهبي الداكن ---------- */
+body.theme-dark {
+  --primary:       #E8C547;
+  --primary-light: #F5D76E;
+  --primary-mid:   #C9A227;
+  --primary-deep:  #A8851C;
+  --primary-soft:  rgba(232, 197, 71, 0.10);
+  --primary-shadow:rgba(232, 197, 71, 0.30);
+
+  --bg:            #0B0907;
+  --bg-soft:       #14110B;
+  --bg-card:       #1B1810;
+  --surface-glass: rgba(11, 9, 7, 0.75);
+
+  --text:          #FDFBF5;
+  --text-soft:     #E8C547;
+  --text-muted:    #B8A569;
+
+  --border:        rgba(232, 197, 71, 0.20);
+  --hairline:      rgba(232, 197, 71, 0.40);
+
+  --whatsapp:      #25D366;
+  --whatsapp-dark: #128C7E;
+  --danger:        #ff6b6b;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-lg: 0 20px 50px rgba(232,197,71,0.20);
+}
+
+/* ---------- ثيم 3: الكحلي الملكي ---------- */
+body.theme-royal {
+  --primary:       #D4AF37;
+  --primary-light: #F5D76E;
+  --primary-mid:   #E8C547;
+  --primary-deep:  #B8941F;
+  --primary-soft:  rgba(212, 175, 55, 0.12);
+  --primary-shadow:rgba(212, 175, 55, 0.30);
+
+  --bg:            #0E1B3A;
+  --bg-soft:       #142447;
+  --bg-card:       #1A2D55;
+  --surface-glass: rgba(14, 27, 58, 0.78);
+
+  --text:          #F8F4E8;
+  --text-soft:     #D4AF37;
+  --text-muted:    #A8B5D1;
+
+  --border:        rgba(212, 175, 55, 0.22);
+  --hairline:      rgba(212, 175, 55, 0.40);
+
+  --whatsapp:      #25D366;
+  --whatsapp-dark: #128C7E;
+  --danger:        #ff7a7a;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.45);
+  --shadow-lg: 0 20px 50px rgba(212,175,55,0.20);
+}
+
+/* ---------- ثيم 4: الوردي الذهبي ---------- */
+body.theme-rose {
+  --primary:       #B76E79;
+  --primary-light: #E8B4BC;
+  --primary-mid:   #D4A574;
+  --primary-deep:  #8B4B57;
+  --primary-soft:  rgba(183, 110, 121, 0.10);
+  --primary-shadow:rgba(183, 110, 121, 0.25);
+
+  --bg:            #FBF5F3;
+  --bg-soft:       #F5E8E6;
+  --bg-card:       #FFFFFF;
+  --surface-glass: rgba(251, 245, 243, 0.78);
+
+  --text:          #2A1B1F;
+  --text-soft:     #4A2C33;
+  --text-muted:    #7A5A60;
+
+  --border:        rgba(183, 110, 121, 0.18);
+  --hairline:      rgba(183, 110, 121, 0.35);
+
+  --whatsapp:      #25D366;
+  --whatsapp-dark: #128C7E;
+  --danger:        #c92a2a;
+
+  --shadow-sm: 0 2px 8px rgba(43,27,31,0.06);
+  --shadow-md: 0 8px 24px rgba(183,110,121,0.12);
+  --shadow-lg: 0 20px 50px rgba(183,110,121,0.18);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+* { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.lang-en { font-family: 'Inter', sans-serif; }
+
+::selection { background: var(--primary); color: #fff; }
+
+/* SVG Islamic pattern background */
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23C9A227' stroke-width='0.8'><path d='M60 10 L80 30 L80 60 L60 80 L40 60 L40 30 Z'/><path d='M60 30 L70 40 L70 55 L60 65 L50 55 L50 40 Z'/><circle cx='60' cy='47' r='12'/><path d='M10 60 L30 80 L60 80 L80 60 L60 40 L30 40 Z'/></g></svg>");
+  background-size: 120px 120px;
+  transition: opacity 0.5s ease;
+}
+body.theme-dark .bg-pattern,
+body.theme-royal .bg-pattern { opacity: 0.06; }
+
+/* Corner registration marks */
+.corner-mark {
+  position: fixed;
+  width: 30px; height: 30px;
+  z-index: 30;
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+.corner-mark::before,
+.corner-mark::after {
+  content: ''; position: absolute;
+  background: var(--primary);
+  transition: background 0.5s ease;
+}
+.corner-mark::before { width: 100%; height: 1.5px; }
+.corner-mark::after  { width: 1.5px; height: 100%; }
+.corner-mark .dot {
+  position: absolute;
+  width: 5px; height: 5px;
+  background: var(--primary);
+  border-radius: 50%;
+  transition: background 0.5s ease;
+}
+.corner-tl { top: 18px; left: 18px; }
+.corner-tl::before, .corner-tl::after { top: 0; left: 0; }
+.corner-tl .dot { bottom: -2px; right: -2px; }
+.corner-tr { top: 18px; right: 18px; }
+.corner-tr::before, .corner-tr::after { top: 0; right: 0; }
+.corner-tr .dot { bottom: -2px; left: -2px; }
+.corner-bl { bottom: 18px; left: 18px; }
+.corner-bl::before, .corner-bl::after { bottom: 0; left: 0; }
+.corner-bl .dot { top: -2px; right: -2px; }
+.corner-br { bottom: 18px; right: 18px; }
+.corner-br::before, .corner-br::after { bottom: 0; right: 0; }
+.corner-br .dot { top: -2px; left: -2px; }
+
+.corner-label {
+  position: fixed;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--primary);
+  opacity: 0.65;
+  z-index: 30;
+  pointer-events: none;
+  text-transform: uppercase;
+  transition: color 0.5s ease;
+}
+.corner-label.tl { top: 58px; left: 18px; }
+.corner-label.tr { top: 58px; right: 18px; }
+.corner-label.bl { bottom: 90px; left: 18px; writing-mode: vertical-rl; transform: rotate(180deg); }
+.corner-label.br { bottom: 90px; right: 18px; writing-mode: vertical-rl; }
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hairline) 25%, var(--hairline) 75%, transparent);
+  margin: 24px auto;
+  max-width: 90%;
+}
+
+/* ==========================================================================
+   Loading Screen
+   ========================================================================== */
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.loader-screen.hidden { opacity: 0; visibility: hidden; }
+.loader-logo-wrap {
+  position: relative;
+  width: 220px; height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loader-logo {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+.loader-ring {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--primary);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: ringExpand 2s ease-out infinite;
+}
+.loader-ring:nth-child(2) { animation-delay: 0.6s; }
+.loader-ring:nth-child(3) { animation-delay: 1.2s; }
+.loader-text {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+  letter-spacing: 4px;
+}
+.loader-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--primary);
+  letter-spacing: 6px;
+  margin-top: 8px;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.7s forwards;
+}
+.loader-line {
+  height: 1.5px;
+  background: var(--primary);
+  margin-top: 22px;
+  animation: expandLine 1.2s ease 1s forwards;
+  width: 0;
+}
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 var(--primary-shadow)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 35px var(--primary-shadow)); }
+}
+@keyframes ringExpand {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(20px); }
+}
+@keyframes expandLine { to { width: 180px; } }
+
+/* ==========================================================================
+   Page Progress Bar
+   ========================================================================== */
+.page-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-light), var(--primary));
+  z-index: 100;
+  transition: width 0.1s ease;
+  box-shadow: 0 0 12px var(--primary-shadow);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+.header-logo:hover { opacity: 0.85; }
+.header-logo img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  animation: fadeIn 1s ease;
+}
+.header-logo .title-block { display: flex; flex-direction: column; }
+.header-logo .ar-title {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  color: var(--text);
+  transition: color 0.5s ease;
+}
+.header-logo .en-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.header-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.header-btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.header-btn i { font-size: 18px; color: var(--primary); }
+
+/* Theme picker dropdown */
+.theme-picker { position: relative; }
+.theme-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-end: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: var(--shadow-lg);
+  min-width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(.2,.8,.2,1);
+  z-index: 70;
+}
+.theme-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.theme-menu-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--primary);
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: start;
+}
+.theme-option:hover { background: var(--primary-soft); }
+.theme-option.active { background: var(--primary-soft); font-weight: 700; }
+.theme-option .swatch {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.theme-option .swatch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+}
+.swatch-gold   { background: linear-gradient(135deg, #FDFBF5 50%, #C9A227 50%); }
+.swatch-dark   { background: linear-gradient(135deg, #0B0907 50%, #E8C547 50%); }
+.swatch-royal  { background: linear-gradient(135deg, #0E1B3A 50%, #D4AF37 50%); }
+.swatch-rose   { background: linear-gradient(135deg, #FBF5F3 50%, #B76E79 50%); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Main + Pages
+   ========================================================================== */
+main {
+  position: relative;
+  z-index: 1;
+  padding: 40px 24px 140px;
+  min-height: calc(100vh - 80px);
+}
+.page {
+  display: none;
+  max-width: 1280px;
+  margin: 0 auto;
+  animation: pageIn 0.6s ease;
+}
+.page.active { display: block; }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+.page-header .page-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.page-header h1 {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 900;
+  font-size: clamp(38px, 6vw, 64px);
+  color: var(--text);
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.page-header h1 .ornament {
+  display: inline-block;
+  width: 60px;
+  height: 1.5px;
+  background: var(--primary);
+  vertical-align: middle;
+  margin: 0 16px;
+}
+.page-header .page-sub {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 16px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   Ad Cards
+   ========================================================================== */
+.ads-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+  margin-top: 30px;
+}
+
+.ad-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 2px solid var(--primary);
+  border-radius: 20px;
+  padding: 52px 36px 42px;
+  text-align: center;
+  transition: all 0.5s cubic-bezier(.2,.8,.2,1);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.ad-card.visible { opacity: 1; transform: translateY(0); }
+.ad-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+.ad-card.empty {
+  border-style: dashed;
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-soft));
+}
+.ad-card.empty:hover {
+  border-style: solid;
+  box-shadow: 0 0 0 4px var(--primary-soft), var(--shadow-lg);
+}
+
+/* Inner card corner marks */
+.ad-card .ck { position: absolute; width: 22px; height: 22px; }
+.ad-card .ck::before,
+.ad-card .ck::after { content: ''; position: absolute; background: var(--primary); }
+.ad-card .ck::before { width: 100%; height: 1.5px; }
+.ad-card .ck::after  { width: 1.5px; height: 100%; }
+.ad-card .ck-tl { top: 12px; left: 12px; }
+.ad-card .ck-tl::before, .ad-card .ck-tl::after { top: 0; left: 0; }
+.ad-card .ck-tr { top: 12px; right: 12px; }
+.ad-card .ck-tr::before, .ad-card .ck-tr::after { top: 0; right: 0; }
+.ad-card .ck-bl { bottom: 12px; left: 12px; }
+.ad-card .ck-bl::before, .ad-card .ck-bl::after { bottom: 0; left: 0; }
+.ad-card .ck-br { bottom: 12px; right: 12px; }
+.ad-card .ck-br::before, .ad-card .ck-br::after { bottom: 0; right: 0; }
+
+.ad-card .ad-icon {
+  font-size: 56px;
+  color: var(--primary);
+  margin-bottom: 14px;
+  display: inline-block;
+  animation: floatSlow 3s ease-in-out infinite;
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.ad-card .ad-title {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  word-wrap: break-word;
+}
+.ad-card .ad-divider {
+  width: 60px;
+  height: 1.5px;
+  background: var(--primary);
+  margin: 14px auto 18px;
+}
+.ad-card .ad-en-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--primary);
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+.ad-card .ad-description {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin-bottom: 28px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* WhatsApp button */
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+  color: #fff;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+  transition: all 0.3s cubic-bezier(.2,.8,.2,1);
+}
+.wa-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 24px rgba(37, 211, 102, 0.45);
+}
+.wa-btn:active { transform: scale(0.98); }
+.wa-btn i { font-size: 20px; }
+.wa-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.4), transparent 60%);
+  opacity: 0;
+  transform: scale(0);
+  transition: transform 0.6s, opacity 0.6s;
+}
+.wa-btn:active::after { transform: scale(2); opacity: 1; transition: 0s; }
+
+/* ==========================================================================
+   Bottom Navigation
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 60px;
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+.nav-dot {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 16px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(.2,.8,.2,1);
+  position: relative;
+}
+.nav-dot:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+.nav-dot.active {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 8px 20px var(--primary-shadow);
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+@keyframes pulseSoft {
+  0%, 100% { box-shadow: 0 8px 20px var(--primary-shadow); }
+  50% { box-shadow: 0 8px 30px var(--primary-shadow), 0 0 0 6px var(--primary-soft); }
+}
+.nav-sep {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+}
+
+/* ==========================================================================
+   Floating WhatsApp
+   ========================================================================== */
+.float-wa {
+  position: fixed;
+  bottom: 100px;
+  inset-inline-end: 20px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.5);
+  z-index: 55;
+  transition: all 0.3s ease;
+  animation: floatBob 3s ease-in-out infinite;
+}
+.float-wa:hover { transform: scale(1.1); }
+.float-wa i { font-size: 28px; }
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 40px 24px 120px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+footer .footer-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  opacity: 0.75;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  user-select: none;
+}
+footer .footer-logo:hover { opacity: 1; transform: scale(1.05); }
+footer .footer-counter {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+footer .counter-block {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+}
+footer .counter-block strong {
+  color: var(--primary);
+  font-size: 20px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+}
+footer .footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 20px 0;
+}
+footer .footer-social a {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+footer .footer-social a:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-3px) rotate(8deg);
+}
+footer .copyright {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+footer .roman {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--primary);
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   Modal
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: modalFade 0.3s ease;
+}
+.modal-overlay.show { display: flex; }
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal-box {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 40px 32px;
+  max-width: 440px;
+  width: 100%;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  animation: modalIn 0.4s cubic-bezier(.2,.8,.2,1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-box .close-btn {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  border: none;
+  cursor: pointer;
+  color: var(--primary);
+  transition: all 0.3s ease;
+}
+.modal-box .close-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: rotate(90deg);
+}
+.modal-box .modal-logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 16px;
+  display: block;
+  object-fit: contain;
+}
+.modal-box h2 {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.modal-box .modal-sub {
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--primary);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 24px;
+}
+
+/* Form */
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.7;
+}
+.radio-group { display: flex; gap: 10px; flex-wrap: wrap; }
+.radio-group label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 0;
+  transition: all 0.3s ease;
+}
+.radio-group label:has(input:checked) {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
+.radio-group input { display: none; }
+
+.btn-primary {
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  color: #fff;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 16px var(--primary-shadow);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 24px var(--primary-shadow); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  width: 100%;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+}
+.btn-ghost:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.btn-danger {
+  background: linear-gradient(135deg, #ff6b6b, var(--danger));
+  color: #fff;
+  border: none;
+  box-shadow: 0 6px 16px rgba(201, 42, 42, 0.3);
+}
+
+/* ==========================================================================
+   Admin Panel
+   ========================================================================== */
+.admin-panel {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 999;
+  overflow-y: auto;
+  display: none;
+}
+.admin-panel.show { display: block; }
+.admin-header {
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.admin-header .admin-title { display: flex; align-items: center; gap: 14px; }
+.admin-header img { width: 44px; height: 44px; object-fit: contain; }
+.admin-header h2 {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text);
+}
+.admin-header .admin-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--primary);
+}
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  background: var(--bg);
+}
+.admin-tab {
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.admin-tab i { font-size: 18px; }
+.admin-tab:hover { background: var(--primary-soft); }
+.admin-tab.active {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  color: #fff;
+  border-color: var(--primary);
+}
+.admin-body { padding: 32px; max-width: 1200px; margin: 0 auto; }
+.admin-section { display: none; }
+.admin-section.active { display: block; animation: pageIn 0.4s ease; }
+.admin-section h3 {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.admin-section .section-sub {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+@media (max-width: 1024px) {
+  .admin-grid { grid-template-columns: 1fr; }
+}
+.admin-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+.admin-card h4 {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+.admin-card h4 i { color: var(--primary); }
+
+.slots-table {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 640px) { .slots-table { grid-template-columns: 1fr; } }
+.slot-item {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--bg-card);
+  transition: all 0.3s ease;
+}
+.slot-item:hover { border-color: var(--primary); }
+.slot-item .slot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--primary);
+}
+.slot-item .slot-status.empty {
+  background: rgba(255, 107, 107, 0.12);
+  color: var(--danger);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.slot-item .slot-status.filled {
+  background: rgba(37, 211, 102, 0.12);
+  color: var(--whatsapp-dark);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.slot-item .slot-title {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.slot-item .slot-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.slot-item .slot-actions button {
+  flex: 1;
+  padding: 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.slot-item .slot-actions .btn-edit:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.slot-item .slot-actions .btn-delete:hover {
+  background: rgba(201, 42, 42, 0.12);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.preview-box {
+  background: var(--bg-soft);
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  min-height: 200px;
+  margin-top: 14px;
+  position: relative;
+}
+.preview-box::before {
+  content: 'معاينة حية';
+  position: absolute;
+  top: -10px;
+  inset-inline-start: 16px;
+  background: var(--bg-card);
+  padding: 0 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--primary);
+}
+
+/* Theme cards in admin */
+.theme-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.theme-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--bg-card);
+}
+.theme-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+.theme-card.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.theme-card .preview-strip {
+  height: 50px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: flex;
+  overflow: hidden;
+}
+.theme-card .preview-strip > div { flex: 1; }
+.theme-card .theme-name {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.theme-card .theme-en {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   Toast
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: 110px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--bg-card);
+  color: var(--text);
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--primary);
+  min-width: 260px;
+  max-width: 400px;
+  animation: toastIn 0.4s cubic-bezier(.2,.8,.2,1);
+  pointer-events: auto;
+}
+.toast.success { border-color: var(--whatsapp); }
+.toast.error { border-color: var(--danger); }
+.toast i { font-size: 20px; color: var(--primary); }
+.toast.success i { color: var(--whatsapp); }
+.toast.error i { color: var(--danger); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 30px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.toast.hide { animation: toastOut 0.3s ease forwards; }
+@keyframes toastOut {
+  to { opacity: 0; transform: translate(-50%, 30px); }
+}
+
+/* Sparkle */
+.sparkle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  animation: sparkle 1.2s ease forwards;
+  box-shadow: 0 0 12px var(--primary-mid);
+}
+@keyframes sparkle {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 768px) {
+  .site-header { padding: 12px 18px; }
+  .header-logo img { width: 44px; height: 44px; }
+  .header-logo .title-block .ar-title { font-size: 15px; }
+  .header-logo .en-title { font-size: 8px; }
+  .header-btn span { display: none; }
+  .header-btn { padding: 8px 10px; }
+  .ads-grid { grid-template-columns: 1fr; gap: 24px; }
+  .ad-card { padding: 38px 22px 32px; }
+  .ad-card .ad-title { font-size: 22px; }
+  .ad-card .ad-description { font-size: 14px; }
+  .wa-btn { width: 100%; padding: 14px 20px; font-size: 14px; }
+  .corner-mark { width: 22px; height: 22px; }
+  .corner-label { font-size: 8px; }
+  .bottom-nav { padding: 10px 14px; gap: 10px; bottom: 14px; }
+  .nav-dot { width: 42px; height: 42px; font-size: 14px; }
+  .nav-sep { display: none; }
+  .float-wa { bottom: 86px; width: 50px; height: 50px; }
+  .float-wa i { font-size: 24px; }
+  .admin-tabs { padding: 12px 18px; }
+  .admin-tab span { display: inline; }
+  .admin-body { padding: 20px; }
+  main { padding: 20px 16px 130px; }
+  .page-header h1 { letter-spacing: 1px; }
+  .theme-menu { min-width: 180px; }
+}
+
+@media print {
+  .site-header, .bottom-nav, .float-wa, .corner-mark, .corner-label, .wa-btn, .theme-menu { display: none !important; }
+  body { background: white; color: black; }
+  .ad-card { break-inside: avoid; border-color: black; }
+}
+</style>
+</head>
+<body class="theme-gold">
+
+<!-- Loading Screen -->
+<div id="loader" class="loader-screen">
+  <div class="loader-logo-wrap">
+    <span class="loader-ring"></span>
+    <span class="loader-ring"></span>
+    <span class="loader-ring"></span>
+    <img id="loaderLogo" src="" alt="تكوين الإبداع" class="loader-logo" />
+  </div>
+  <div class="loader-text">تكوين الإبداع</div>
+  <div class="loader-en">TAKWEEN · AL-IBDAA</div>
+  <div class="loader-line"></div>
+</div>
+
+<!-- Progress -->
+<div id="pageProgress" class="page-progress" style="width: 0%"></div>
+
+<!-- Background pattern -->
+<div class="bg-pattern"></div>
+
+<!-- Corner marks -->
+<div class="corner-mark corner-tl"><span class="dot"></span></div>
+<div class="corner-mark corner-tr"><span class="dot"></span></div>
+<div class="corner-mark corner-bl"><span class="dot"></span></div>
+<div class="corner-mark corner-br"><span class="dot"></span></div>
+
+<div class="corner-label tl">01 — IDENTITY MARK</div>
+<div class="corner-label tr">MMXXVI</div>
+<div class="corner-label bl">TAKWEEN — AL IBDAA</div>
+<div class="corner-label br">02 — GOLDEN GENESIS</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-logo" id="headerLogo">
+    <img id="headerLogoImg" src="" alt="Takween" />
+    <div class="title-block">
+      <div class="ar-title" data-i18n="siteName">تكوين الإبداع</div>
+      <div class="en-title">TAKWEEN · AL-IBDAA</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="theme-picker">
+      <button class="header-btn" id="themeBtn" title="الثيمات">
+        <i class="ti ti-palette"></i>
+        <span data-i18n="themes">الثيمات</span>
+      </button>
+      <div class="theme-menu" id="themeMenu">
+        <div class="theme-menu-title">SELECT THEME</div>
+        <button class="theme-option" data-theme="theme-gold">
+          <span class="swatch swatch-gold"></span>
+          <span data-i18n="theme_gold">الذهبي الكلاسيكي</span>
+        </button>
+        <button class="theme-option" data-theme="theme-dark">
+          <span class="swatch swatch-dark"></span>
+          <span data-i18n="theme_dark">الذهبي الداكن</span>
+        </button>
+        <button class="theme-option" data-theme="theme-royal">
+          <span class="swatch swatch-royal"></span>
+          <span data-i18n="theme_royal">الكحلي الملكي</span>
+        </button>
+        <button class="theme-option" data-theme="theme-rose">
+          <span class="swatch swatch-rose"></span>
+          <span data-i18n="theme_rose">الوردي الذهبي</span>
+        </button>
+      </div>
+    </div>
+    <button class="header-btn" id="langToggle" title="تبديل اللغة">
+      <i class="ti ti-world"></i>
+      <span id="langLabel">EN</span>
+    </button>
+  </div>
+</header>
+
+<!-- Main -->
+<main>
+  <section class="page active" id="page1">
+    <div class="page-header">
+      <div class="page-eyebrow" data-i18n="page1_eyebrow">PAGE 01 — HOME</div>
+      <h1>
+        <span class="ornament"></span>
+        <span data-i18n="nav_home">الرئيسية</span>
+        <span class="ornament"></span>
+      </h1>
+      <p class="page-sub" data-i18n="page1_sub">منصة الإعلانات المتخصصة للمصممين والمصورين</p>
+    </div>
+    <div class="ads-grid">
+      <div class="ad-card" data-slot="page1_slot1"></div>
+      <div class="ad-card" data-slot="page1_slot2"></div>
+    </div>
+  </section>
+
+  <section class="page" id="page2">
+    <div class="page-header">
+      <div class="page-eyebrow" data-i18n="page2_eyebrow">PAGE 02 — DESIGNERS</div>
+      <h1>
+        <span class="ornament"></span>
+        <span data-i18n="nav_designers">المصممون</span>
+        <span class="ornament"></span>
+      </h1>
+      <p class="page-sub" data-i18n="page2_sub">إبداعات المصممين في خدمتك</p>
+    </div>
+    <div class="ads-grid">
+      <div class="ad-card" data-slot="page2_slot1"></div>
+      <div class="ad-card" data-slot="page2_slot2"></div>
+    </div>
+  </section>
+
+  <section class="page" id="page3">
+    <div class="page-header">
+      <div class="page-eyebrow" data-i18n="page3_eyebrow">PAGE 03 — PHOTOGRAPHERS</div>
+      <h1>
+        <span class="ornament"></span>
+        <span data-i18n="nav_photographers">المصورون</span>
+        <span class="ornament"></span>
+      </h1>
+      <p class="page-sub" data-i18n="page3_sub">عدسات تحكي الجمال</p>
+    </div>
+    <div class="ads-grid">
+      <div class="ad-card" data-slot="page3_slot1"></div>
+      <div class="ad-card" data-slot="page3_slot2"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav" aria-label="Pages">
+  <button class="nav-dot active" data-page="1">1</button>
+  <span class="nav-sep"></span>
+  <button class="nav-dot" data-page="2">2</button>
+  <span class="nav-sep"></span>
+  <button class="nav-dot" data-page="3">3</button>
+</nav>
+
+<!-- Floating WhatsApp -->
+<a id="floatWa" href="#" target="_blank" class="float-wa" aria-label="WhatsApp">
+  <i class="ti ti-brand-whatsapp"></i>
+</a>
+
+<!-- Footer -->
+<footer>
+  <div class="hairline"></div>
+  <img id="footerLogo" src="" alt="" class="footer-logo" />
+  <div class="footer-counter">
+    <div class="counter-block">
+      <strong>6</strong>
+      <span data-i18n="totalSlots">إجمالي المساحات</span>
+    </div>
+    <div class="counter-block">
+      <strong id="bookedCount">0</strong>
+      <span data-i18n="bookedSlots">مساحات محجوزة</span>
+    </div>
+    <div class="counter-block">
+      <strong id="availableCount">6</strong>
+      <span data-i18n="availableSlots">مساحات متاحة</span>
+    </div>
+  </div>
+  <div class="footer-social">
+    <a href="#" target="_blank" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+    <a href="#" target="_blank" aria-label="X"><i class="ti ti-brand-x"></i></a>
+    <a href="#" target="_blank" aria-label="Behance"><i class="ti ti-brand-behance"></i></a>
+    <a href="#" target="_blank" aria-label="TikTok"><i class="ti ti-brand-tiktok"></i></a>
+  </div>
+  <div class="hairline"></div>
+  <div class="copyright">
+    <span data-i18n="copyright">© 2026 تكوين الإبداع — جميع الحقوق محفوظة</span>
+  </div>
+  <div class="roman">MMXXVI · GOLDEN GENESIS</div>
+</footer>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closeLoginModal()"><i class="ti ti-x"></i></button>
+    <img id="loginLogo" src="" alt="" class="modal-logo" />
+    <h2 data-i18n="adminLogin">دخول الإدارة</h2>
+    <div class="modal-sub">ADMINISTRATION</div>
+    <form id="loginForm" autocomplete="off">
+      <div class="form-group">
+        <label data-i18n="username">اسم المستخدم</label>
+        <input type="text" id="loginUser" required autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="password">كلمة المرور</label>
+        <input type="password" id="loginPass" required autocomplete="off" />
+      </div>
+      <button type="submit" class="btn-primary" data-i18n="enter">دخول</button>
+      <div id="loginError" style="margin-top: 12px; color: var(--danger); font-size: 13px; text-align: center; min-height: 20px;"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div id="adminPanel" class="admin-panel">
+  <div class="admin-header">
+    <div class="admin-title">
+      <img id="adminLogo" src="" alt="" />
+      <div>
+        <h2 data-i18n="adminPanel">لوحة الإدارة</h2>
+        <div class="admin-eyebrow">CONTROL CENTER</div>
+      </div>
+    </div>
+    <button class="header-btn btn-danger" onclick="adminLogout()" style="color:#fff;border:none;">
+      <i class="ti ti-logout"></i>
+      <span data-i18n="logout">خروج</span>
+    </button>
+  </div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" data-tab="add">
+      <i class="ti ti-plus"></i><span data-i18n="tab_add">إضافة / تعديل</span>
+    </button>
+    <button class="admin-tab" data-tab="manage">
+      <i class="ti ti-list"></i><span data-i18n="tab_manage">الإعلانات</span>
+    </button>
+    <button class="admin-tab" data-tab="settings">
+      <i class="ti ti-settings"></i><span data-i18n="tab_settings">الإعدادات</span>
+    </button>
+    <button class="admin-tab" data-tab="themes">
+      <i class="ti ti-palette"></i><span data-i18n="tab_themes">الثيمات</span>
+    </button>
+    <button class="admin-tab" data-tab="analytics">
+      <i class="ti ti-chart-bar"></i><span data-i18n="tab_analytics">الإحصائيات</span>
+    </button>
+  </div>
+
+  <div class="admin-body">
+    <!-- Add/Edit -->
+    <section class="admin-section active" id="section-add">
+      <h3 data-i18n="addSectionTitle">إضافة أو تعديل إعلان</h3>
+      <p class="section-sub" data-i18n="addSectionSub">املأ البيانات أدناه ثم انقر "حفظ ونشر" لظهور الإعلان مباشرة</p>
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h4><i class="ti ti-edit"></i> <span data-i18n="formCardTitle">بيانات الإعلان</span></h4>
+          <form id="adForm">
+            <div class="form-group">
+              <label data-i18n="adTitle">عنوان الإعلان</label>
+              <input type="text" id="adTitle" required maxlength="100" placeholder="مثال: تصوير المناسبات" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="adDescription">وصف الخدمة</label>
+              <textarea id="adDescription" required maxlength="500" placeholder="اكتب وصفاً واضحاً وجذاباً للخدمة..."></textarea>
+            </div>
+            <div class="form-group">
+              <label data-i18n="adLang">اللغة</label>
+              <div class="radio-group">
+                <label><input type="radio" name="adLang" value="ar" checked /> <span>عربي</span></label>
+                <label><input type="radio" name="adLang" value="en" /> <span>English</span></label>
+                <label><input type="radio" name="adLang" value="both" /> <span data-i18n="both">كلاهما</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="adPage">الصفحة</label>
+              <select id="adPage">
+                <option value="page1">1 - الرئيسية</option>
+                <option value="page2">2 - المصممون</option>
+                <option value="page3">3 - المصورون</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="adSlot">المربع</label>
+              <select id="adSlot">
+                <option value="slot1" data-i18n="slot1">المربع الأول</option>
+                <option value="slot2" data-i18n="slot2">المربع الثاني</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" data-i18n="saveAd">حفظ ونشر</button>
+            <button type="button" class="btn-ghost" onclick="emptySlot()" data-i18n="emptyThisSlot">تفريغ هذا المربع</button>
+          </form>
+        </div>
+        <div class="admin-card">
+          <h4><i class="ti ti-eye"></i> <span data-i18n="livePreview">معاينة حية</span></h4>
+          <div class="preview-box">
+            <div class="ad-card visible" id="previewCard" style="opacity:1; transform:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manage -->
+    <section class="admin-section" id="section-manage">
+      <h3 data-i18n="manageSectionTitle">إدارة الإعلانات الحالية</h3>
+      <p class="section-sub" data-i18n="manageSectionSub">جميع المواقع الإعلانية الـ 6 معروضة هنا — تحديث فوري</p>
+      <div class="admin-card">
+        <div class="slots-table" id="slotsTable"></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="admin-section" id="section-settings">
+      <h3 data-i18n="settingsSectionTitle">إعدادات الحساب والموقع</h3>
+      <p class="section-sub" data-i18n="settingsSectionSub">عدّل بيانات الدخول، رقم الواتساب، ورابط الشعار</p>
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h4><i class="ti ti-key"></i> <span data-i18n="changeCredsTitle">تغيير بيانات الدخول</span></h4>
+          <form id="credsForm">
+            <div class="form-group">
+              <label data-i18n="currentPassword">كلمة المرور الحالية</label>
+              <input type="password" id="curPass" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="newUsername">اسم المستخدم الجديد</label>
+              <input type="text" id="newUser" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="newPassword">كلمة المرور الجديدة</label>
+              <input type="password" id="newPass" required minlength="4" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="confirmPassword">تأكيد كلمة المرور</label>
+              <input type="password" id="confirmPass" required minlength="4" />
+            </div>
+            <button type="submit" class="btn-primary" data-i18n="updateCreds">تحديث البيانات</button>
+          </form>
+        </div>
+        <div class="admin-card">
+          <h4><i class="ti ti-brand-whatsapp"></i> <span data-i18n="siteInfo">معلومات الموقع</span></h4>
+          <form id="siteForm">
+            <div class="form-group">
+              <label data-i18n="whatsappNumber">رقم الواتساب (مع كود الدولة)</label>
+              <input type="text" id="waNumber" placeholder="966543342671" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="logoUrl">رابط الشعار</label>
+              <input type="url" id="logoUrl" placeholder="https://i.imgur.com/..." />
+            </div>
+            <div class="form-group">
+              <label data-i18n="siteNameAr">اسم الموقع بالعربي</label>
+              <input type="text" id="siteNameAr" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="siteNameEn">اسم الموقع بالإنجليزي</label>
+              <input type="text" id="siteNameEn" />
+            </div>
+            <button type="submit" class="btn-primary" data-i18n="saveSettings">حفظ الإعدادات</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Themes -->
+    <section class="admin-section" id="section-themes">
+      <h3 data-i18n="themesTitle">إدارة الثيمات</h3>
+      <p class="section-sub" data-i18n="themesSub">اختر الثيم الافتراضي الذي سيراه الزوار عند فتح الموقع</p>
+      <div class="admin-card">
+        <h4><i class="ti ti-palette"></i> <span data-i18n="defaultTheme">الثيم الافتراضي للموقع</span></h4>
+        <div class="theme-cards" id="themeCards"></div>
+        <button class="btn-primary" id="saveDefaultTheme" style="margin-top: 20px;" data-i18n="saveDefaultTheme">حفظ كثيم افتراضي</button>
+      </div>
+    </section>
+
+    <!-- Analytics -->
+    <section class="admin-section" id="section-analytics">
+      <h3 data-i18n="analyticsTitle">إحصائيات الموقع</h3>
+      <p class="section-sub" data-i18n="analyticsSub">عدد الزيارات لكل صفحة</p>
+      <div class="admin-card">
+        <div class="slots-table" id="statsTable"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+'use strict';
+
+/* ================================================================
+   ⚙️  ثوابت الموقع
+   ================================================================ */
+const LOGO_URL = "https://i.imgur.com/CW14HsP.png";
+const LOGO_FALLBACK = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><circle cx='100' cy='100' r='90' fill='%23FDFBF5' stroke='%23C9A227' stroke-width='3'/><text x='100' y='115' text-anchor='middle' font-family='Tajawal,sans-serif' font-size='40' font-weight='700' fill='%23C9A227'>تكوين</text></svg>";
+
+const DEFAULT_WHATSAPP = "966543342671";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAC9BzBpw66oBDriZoi9A5zsThKLFZiNv8",
+  authDomain: "imam-warsh.firebaseapp.com",
+  databaseURL: "https://imam-warsh-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "imam-warsh",
+  storageBucket: "imam-warsh.firebasestorage.app",
+  messagingSenderId: "898520924315",
+  appId: "1:898520924315:web:b74dbd20340ef53b0a463e",
+  measurementId: "G-YGY41LQF8J"
+};
+
+const DB_ROOT = "takween_alibdaa";
+
+const THEMES = [
+  { id: 'theme-gold',  ar: 'الذهبي الكلاسيكي', en: 'Classic Gold',  colors: ['#FDFBF5','#F5D76E','#C9A227','#0A0A0A'] },
+  { id: 'theme-dark',  ar: 'الذهبي الداكن',    en: 'Dark Gold',     colors: ['#0B0907','#1B1810','#E8C547','#FDFBF5'] },
+  { id: 'theme-royal', ar: 'الكحلي الملكي',    en: 'Royal Navy',    colors: ['#0E1B3A','#1A2D55','#D4AF37','#F8F4E8'] },
+  { id: 'theme-rose',  ar: 'الوردي الذهبي',    en: 'Rose Gold',     colors: ['#FBF5F3','#E8B4BC','#B76E79','#2A1B1F'] }
+];
+
+/* ================================================================
+   Firebase
+   ================================================================ */
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const adsRef = db.ref(`${DB_ROOT}/ads`);
+const settingsRef = db.ref(`${DB_ROOT}/settings`);
+const adminRef = db.ref(`${DB_ROOT}/admin/credentials`);
+const statsRef = db.ref(`${DB_ROOT}/stats`);
+
+/* ================================================================
+   State
+   ================================================================ */
+const state = {
+  currentLang: localStorage.getItem('takween_lang') || 'ar',
+  currentPage: 1,
+  currentTheme: localStorage.getItem('takween_theme') || 'theme-gold',
+  defaultTheme: 'theme-gold',
+  selectedThemeForSave: null,
+  whatsapp: DEFAULT_WHATSAPP,
+  logoUrl: LOGO_URL,
+  siteNameAr: "تكوين الإبداع",
+  siteNameEn: "Takween Al-Ibdaa",
+  ads: {},
+  loginAttempts: 0,
+  loginLockedUntil: 0,
+  adminCreds: { user: 'nam1231', passHash: '' }
+};
+
+/* ================================================================
+   i18n
+   ================================================================ */
+const i18n = {
+  ar: {
+    siteName: "تكوين الإبداع",
+    nav_home: "الرئيسية",
+    nav_designers: "المصممون",
+    nav_photographers: "المصورون",
+    page1_eyebrow: "الصفحة 01 — الرئيسية",
+    page2_eyebrow: "الصفحة 02 — المصممون",
+    page3_eyebrow: "الصفحة 03 — المصورون",
+    page1_sub: "منصة الإعلانات المتخصصة للمصممين والمصورين",
+    page2_sub: "إبداعات المصممين في خدمتك",
+    page3_sub: "عدسات تحكي الجمال",
+    advertiseHere: "للإعلان هنا",
+    bookNow: "احجز عبر واتساب",
+    emptySlot: "احجز هذه المساحة الإعلانية الآن",
+    totalSlots: "إجمالي المساحات",
+    bookedSlots: "مساحات محجوزة",
+    availableSlots: "مساحات متاحة",
+    copyright: "© 2026 تكوين الإبداع — جميع الحقوق محفوظة",
+    adminLogin: "دخول الإدارة",
+    username: "اسم المستخدم",
+    password: "كلمة المرور",
+    enter: "دخول",
+    adminPanel: "لوحة الإدارة",
+    logout: "خروج",
+    themes: "الثيمات",
+    theme_gold: "الذهبي الكلاسيكي",
+    theme_dark: "الذهبي الداكن",
+    theme_royal: "الكحلي الملكي",
+    theme_rose: "الوردي الذهبي",
+    tab_add: "إضافة / تعديل",
+    tab_manage: "الإعلانات",
+    tab_settings: "الإعدادات",
+    tab_themes: "الثيمات",
+    tab_analytics: "الإحصائيات",
+    addSectionTitle: "إضافة أو تعديل إعلان",
+    addSectionSub: "املأ البيانات أدناه ثم انقر \"حفظ ونشر\" لظهور الإعلان مباشرة",
+    formCardTitle: "بيانات الإعلان",
+    adTitle: "عنوان الإعلان",
+    adDescription: "وصف الخدمة",
+    adLang: "اللغة",
+    adPage: "الصفحة",
+    adSlot: "المربع",
+    slot1: "المربع الأول",
+    slot2: "المربع الثاني",
+    both: "كلاهما",
+    saveAd: "حفظ ونشر",
+    emptyThisSlot: "تفريغ هذا المربع",
+    livePreview: "معاينة حية",
+    manageSectionTitle: "إدارة الإعلانات الحالية",
+    manageSectionSub: "جميع المواقع الإعلانية الـ 6 معروضة هنا — تحديث فوري",
+    settingsSectionTitle: "إعدادات الحساب والموقع",
+    settingsSectionSub: "عدّل بيانات الدخول، رقم الواتساب، ورابط الشعار",
+    changeCredsTitle: "تغيير بيانات الدخول",
+    currentPassword: "كلمة المرور الحالية",
+    newUsername: "اسم المستخدم الجديد",
+    newPassword: "كلمة المرور الجديدة",
+    confirmPassword: "تأكيد كلمة المرور",
+    updateCreds: "تحديث البيانات",
+    siteInfo: "معلومات الموقع",
+    whatsappNumber: "رقم الواتساب (مع كود الدولة)",
+    logoUrl: "رابط الشعار",
+    siteNameAr: "اسم الموقع بالعربي",
+    siteNameEn: "اسم الموقع بالإنجليزي",
+    saveSettings: "حفظ الإعدادات",
+    themesTitle: "إدارة الثيمات",
+    themesSub: "اختر الثيم الافتراضي الذي سيراه الزوار عند فتح الموقع",
+    defaultTheme: "الثيم الافتراضي للموقع",
+    saveDefaultTheme: "حفظ كثيم افتراضي",
+    analyticsTitle: "إحصائيات الموقع",
+    analyticsSub: "عدد الزيارات لكل صفحة",
+    edit: "تعديل",
+    delete: "حذف",
+    empty: "فارغ",
+    filled: "محجوز",
+    waMessageFilled: "السلام عليكم، أرغب في الاستفسار عن: ",
+    waMessageEmpty: "السلام عليكم، أرغب في حجز المساحة الإعلانية رقم {slot} في صفحة {page}",
+    saved: "تم الحفظ بنجاح",
+    deleted: "تم تفريغ المربع",
+    settingsSaved: "تم حفظ الإعدادات",
+    credsUpdated: "تم تحديث بيانات الدخول",
+    wrongCreds: "بيانات الدخول غير صحيحة",
+    wrongPass: "كلمة المرور الحالية غير صحيحة",
+    passMismatch: "كلمتا المرور غير متطابقتين",
+    locked: "تم قفل الدخول مؤقتاً — حاول بعد دقيقة",
+    visits: "زيارة",
+    themeApplied: "تم تطبيق الثيم",
+    themeSavedAsDefault: "تم حفظ الثيم كافتراضي"
+  },
+  en: {
+    siteName: "Takween Al-Ibdaa",
+    nav_home: "Home",
+    nav_designers: "Designers",
+    nav_photographers: "Photographers",
+    page1_eyebrow: "PAGE 01 — HOME",
+    page2_eyebrow: "PAGE 02 — DESIGNERS",
+    page3_eyebrow: "PAGE 03 — PHOTOGRAPHERS",
+    page1_sub: "Specialized advertising platform for designers and photographers",
+    page2_sub: "Designers' creativity at your service",
+    page3_sub: "Lenses that tell beauty",
+    advertiseHere: "ADVERTISE HERE",
+    bookNow: "Book via WhatsApp",
+    emptySlot: "Reserve this advertising space now",
+    totalSlots: "Total Spaces",
+    bookedSlots: "Booked",
+    availableSlots: "Available",
+    copyright: "© 2026 Takween Al-Ibdaa — All rights reserved",
+    adminLogin: "Admin Login",
+    username: "Username",
+    password: "Password",
+    enter: "Enter",
+    adminPanel: "Admin Panel",
+    logout: "Logout",
+    themes: "Themes",
+    theme_gold: "Classic Gold",
+    theme_dark: "Dark Gold",
+    theme_royal: "Royal Navy",
+    theme_rose: "Rose Gold",
+    tab_add: "Add / Edit",
+    tab_manage: "Ads",
+    tab_settings: "Settings",
+    tab_themes: "Themes",
+    tab_analytics: "Analytics",
+    addSectionTitle: "Add or Edit Advertisement",
+    addSectionSub: "Fill the fields below and click \"Save & Publish\"",
+    formCardTitle: "Ad Details",
+    adTitle: "Ad Title",
+    adDescription: "Service Description",
+    adLang: "Language",
+    adPage: "Page",
+    adSlot: "Slot",
+    slot1: "Slot 1",
+    slot2: "Slot 2",
+    both: "Both",
+    saveAd: "Save & Publish",
+    emptyThisSlot: "Empty This Slot",
+    livePreview: "Live Preview",
+    manageSectionTitle: "Manage Current Ads",
+    manageSectionSub: "All 6 advertising spaces — realtime updates",
+    settingsSectionTitle: "Account & Site Settings",
+    settingsSectionSub: "Edit credentials, WhatsApp, and logo URL",
+    changeCredsTitle: "Change Login Credentials",
+    currentPassword: "Current Password",
+    newUsername: "New Username",
+    newPassword: "New Password",
+    confirmPassword: "Confirm Password",
+    updateCreds: "Update Credentials",
+    siteInfo: "Site Info",
+    whatsappNumber: "WhatsApp Number (with country code)",
+    logoUrl: "Logo URL",
+    siteNameAr: "Site Name (Arabic)",
+    siteNameEn: "Site Name (English)",
+    saveSettings: "Save Settings",
+    themesTitle: "Theme Management",
+    themesSub: "Choose the default theme visitors see",
+    defaultTheme: "Default Site Theme",
+    saveDefaultTheme: "Save as Default",
+    analyticsTitle: "Site Analytics",
+    analyticsSub: "Visit count per page",
+    edit: "Edit",
+    delete: "Delete",
+    empty: "EMPTY",
+    filled: "FILLED",
+    waMessageFilled: "Hello, I'd like to inquire about: ",
+    waMessageEmpty: "Hello, I'd like to book advertising slot #{slot} on page {page}",
+    saved: "Saved successfully",
+    deleted: "Slot emptied",
+    settingsSaved: "Settings saved",
+    credsUpdated: "Credentials updated",
+    wrongCreds: "Invalid credentials",
+    wrongPass: "Current password is incorrect",
+    passMismatch: "Passwords do not match",
+    locked: "Login temporarily locked — try again in a minute",
+    visits: "visits",
+    themeApplied: "Theme applied",
+    themeSavedAsDefault: "Theme saved as default"
+  }
+};
+
+const SLOT_KEYS = ['page1_slot1','page1_slot2','page2_slot1','page2_slot2','page3_slot1','page3_slot2'];
+
+/* ================================================================
+   Utilities
+   ================================================================ */
+function t(key) { return i18n[state.currentLang][key] || key; }
+
+function escapeHTML(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+async function sha256(text) {
+  const buf = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(hash))
+    .map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function toast(msg, type = 'info', duration = 2800) {
+  const container = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  const icon = type === 'success' ? 'circle-check' : type === 'error' ? 'alert-circle' : 'info-circle';
+  el.innerHTML = `<i class="ti ti-${icon}"></i><span>${escapeHTML(msg)}</span>`;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('hide');
+    setTimeout(() => el.remove(), 300);
+  }, duration);
+}
+
+function buildWaLink(text) {
+  return `https://wa.me/${state.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
+function pageNameOf(slotKey) {
+  const num = slotKey.match(/page(\d)/)[1];
+  return state.currentLang === 'ar'
+    ? ['الرئيسية','المصممون','المصورون'][num-1]
+    : ['Home','Designers','Photographers'][num-1];
+}
+
+function slotNumOf(slotKey) { return slotKey.endsWith('slot1') ? 1 : 2; }
+
+/* Sparkles + Easter Egg */
+function spawnSparkle(x, y) {
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.style.left = (x + (Math.random() - 0.5) * 50) + 'px';
+  s.style.top  = (y + (Math.random() - 0.5) * 50) + 'px';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1200);
+}
+function burstSparkles(x, y, n = 14) {
+  for (let i = 0; i < n; i++) setTimeout(() => spawnSparkle(x, y), i * 50);
+}
+
+let easterBuffer = '';
+window.addEventListener('keydown', (e) => {
+  easterBuffer += e.key;
+  if (easterBuffer.length > 20) easterBuffer = easterBuffer.slice(-20);
+  if (easterBuffer.includes('تكوين')) {
+    easterBuffer = '';
+    burstSparkles(window.innerWidth / 2, window.innerHeight / 2, 30);
+    toast('✨ تكوين الإبداع', 'success');
+  }
+});
+
+/* ================================================================
+   Theme System
+   ================================================================ */
+function applyTheme(themeId) {
+  THEMES.forEach(t => document.body.classList.remove(t.id));
+  document.body.classList.add(themeId);
+  state.currentTheme = themeId;
+  localStorage.setItem('takween_theme', themeId);
+  // update theme-color meta
+  const themeColor = themeId === 'theme-dark' ? '#0B0907'
+                   : themeId === 'theme-royal' ? '#0E1B3A'
+                   : themeId === 'theme-rose' ? '#B76E79'
+                   : '#C9A227';
+  document.querySelector('meta[name="theme-color"]').content = themeColor;
+  // update menu UI
+  document.querySelectorAll('.theme-option').forEach(opt => {
+    opt.classList.toggle('active', opt.dataset.theme === themeId);
+  });
+  // update preview if open
+  updatePreview();
+}
+
+function toggleThemeMenu() {
+  document.getElementById('themeMenu').classList.toggle('show');
+}
+
+function setupThemeMenu() {
+  document.getElementById('themeBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleThemeMenu();
+  });
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('themeMenu');
+    if (menu.classList.contains('show') && !e.target.closest('.theme-picker')) {
+      menu.classList.remove('show');
+    }
+  });
+  document.querySelectorAll('.theme-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      applyTheme(opt.dataset.theme);
+      document.getElementById('themeMenu').classList.remove('show');
+      toast(t('themeApplied'), 'success', 1800);
+    });
+  });
+}
+
+function renderThemeCards() {
+  const el = document.getElementById('themeCards');
+  if (!el) return;
+  el.innerHTML = THEMES.map(theme => {
+    const label = state.currentLang === 'ar' ? theme.ar : theme.en;
+    const isActive = (state.selectedThemeForSave || state.defaultTheme) === theme.id;
+    const strip = theme.colors.map(c => `<div style="background:${c}"></div>`).join('');
+    return `
+      <div class="theme-card ${isActive ? 'active' : ''}" data-theme="${theme.id}">
+        <div class="preview-strip">${strip}</div>
+        <div class="theme-name">${escapeHTML(label)}</div>
+        <div class="theme-en">${theme.en.toUpperCase()}</div>
+      </div>
+    `;
+  }).join('');
+  el.querySelectorAll('.theme-card').forEach(card => {
+    card.addEventListener('click', () => {
+      state.selectedThemeForSave = card.dataset.theme;
+      applyTheme(card.dataset.theme); // preview live
+      renderThemeCards();
+    });
+  });
+}
+
+async function saveDefaultTheme() {
+  if (sessionStorage.getItem('takween_admin') !== '1') return;
+  const theme = state.selectedThemeForSave || state.currentTheme;
+  await settingsRef.update({ defaultTheme: theme });
+  state.defaultTheme = theme;
+  toast(t('themeSavedAsDefault'), 'success');
+}
+
+/* ================================================================
+   Language
+   ================================================================ */
+function applyLang() {
+  document.documentElement.lang = state.currentLang;
+  document.documentElement.dir = state.currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.body.classList.toggle('lang-en', state.currentLang === 'en');
+  document.getElementById('langLabel').textContent = state.currentLang === 'ar' ? 'EN' : 'AR';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[state.currentLang][key]) el.textContent = i18n[state.currentLang][key];
+  });
+  renderAllAds();
+  updateFloatWa();
+  renderThemeCards();
+}
+
+function toggleLang() {
+  state.currentLang = state.currentLang === 'ar' ? 'en' : 'ar';
+  localStorage.setItem('takween_lang', state.currentLang);
+  applyLang();
+}
+
+/* ================================================================
+   Logo
+   ================================================================ */
+function applyLogo() {
+  const url = state.logoUrl;
+  const targets = ['loaderLogo','headerLogoImg','footerLogo','loginLogo','adminLogo'];
+  targets.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.onerror = function() { this.onerror = null; this.src = LOGO_FALLBACK; };
+      el.src = url;
+    }
+  });
+  const fav = document.getElementById('favicon');
+  if (fav) fav.href = url;
+  const ogImg = document.querySelector('meta[property="og:image"]');
+  if (ogImg) ogImg.content = url;
+}
+
+/* ================================================================
+   Page Navigation
+   ================================================================ */
+function goToPage(num) {
+  if (num === state.currentPage) return;
+  state.currentPage = num;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+  document.getElementById(`page${num}`).classList.add('active');
+  document.querySelector(`.nav-dot[data-page="${num}"]`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(observeCards, 100);
+  bumpVisits(num);
+}
+
+function setupNav() {
+  document.querySelectorAll('.nav-dot').forEach(dot => {
+    dot.addEventListener('click', () => goToPage(parseInt(dot.dataset.page)));
+  });
+}
+
+/* ================================================================
+   Ad Rendering
+   ================================================================ */
+function buildAdHTML(slotKey, ad) {
+  const corners = `<span class="ck ck-tl"></span><span class="ck ck-tr"></span><span class="ck ck-bl"></span><span class="ck ck-br"></span>`;
+  const isEmpty = !ad || ad.isEmpty || !ad.title;
+  if (isEmpty) {
+    const pageName = pageNameOf(slotKey);
+    const slotNum = slotNumOf(slotKey);
+    const msg = t('waMessageEmpty').replace('{slot}', slotNum).replace('{page}', pageName);
+    const wa = buildWaLink(msg);
+    return `${corners}
+      <i class="ti ti-speakerphone ad-icon"></i>
+      <div class="ad-title">${t('advertiseHere')}</div>
+      <div class="ad-divider"></div>
+      <div class="ad-en-label">ADVERTISE HERE</div>
+      <div class="ad-description" style="margin-top:18px;">${t('emptySlot')}</div>
+      <a href="${wa}" target="_blank" rel="noopener" class="wa-btn">
+        <i class="ti ti-brand-whatsapp"></i><span>${t('bookNow')}</span>
+      </a>`;
+  }
+  const title = escapeHTML(ad.title);
+  const desc = escapeHTML(ad.description || '');
+  const wa = buildWaLink(t('waMessageFilled') + ad.title);
+  return `${corners}
+    <div class="ad-title">${title}</div>
+    <div class="ad-divider"></div>
+    <div class="ad-description">${desc}</div>
+    <a href="${wa}" target="_blank" rel="noopener" class="wa-btn">
+      <i class="ti ti-brand-whatsapp"></i><span>${t('bookNow')}</span>
+    </a>`;
+}
+
+function renderAllAds() {
+  let booked = 0;
+  SLOT_KEYS.forEach(key => {
+    const card = document.querySelector(`.ad-card[data-slot="${key}"]`);
+    if (!card) return;
+    const ad = state.ads[key];
+    const isEmpty = !ad || ad.isEmpty || !ad.title;
+    card.classList.toggle('empty', isEmpty);
+    card.innerHTML = buildAdHTML(key, ad);
+    if (!isEmpty) booked++;
+  });
+  document.getElementById('bookedCount').textContent = booked;
+  document.getElementById('availableCount').textContent = 6 - booked;
+  observeCards();
+}
+
+let ioObserver = null;
+function observeCards() {
+  if (ioObserver) ioObserver.disconnect();
+  ioObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        ioObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.page.active .ad-card').forEach(el => {
+    el.classList.remove('visible');
+    ioObserver.observe(el);
+  });
+}
+
+function updateFloatWa() {
+  const msg = state.currentLang === 'ar'
+    ? 'السلام عليكم، أرغب في الاستفسار عن خدمات تكوين الإبداع'
+    : 'Hello, I would like to inquire about Takween Al-Ibdaa services';
+  document.getElementById('floatWa').href = buildWaLink(msg);
+}
+
+function setupProgressBar() {
+  const bar = document.getElementById('pageProgress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    bar.style.width = pct + '%';
+  }, { passive: true });
+}
+
+/* ================================================================
+   Firebase Listeners
+   ================================================================ */
+function setupFirebaseListeners() {
+  settingsRef.on('value', snap => {
+    const v = snap.val() || {};
+    if (v.whatsapp) state.whatsapp = v.whatsapp;
+    if (v.logoUrl) { state.logoUrl = v.logoUrl; applyLogo(); }
+    if (v.siteName_ar) state.siteNameAr = v.siteName_ar;
+    if (v.siteName_en) state.siteNameEn = v.siteName_en;
+    if (v.defaultTheme && THEMES.find(t => t.id === v.defaultTheme)) {
+      state.defaultTheme = v.defaultTheme;
+      // إذا الزائر ما اختار ثيم خاص، استخدم الافتراضي
+      if (!localStorage.getItem('takween_theme')) {
+        applyTheme(v.defaultTheme);
+      }
+    }
+    const waInput = document.getElementById('waNumber');
+    if (waInput) waInput.value = state.whatsapp;
+    const logoInput = document.getElementById('logoUrl');
+    if (logoInput) logoInput.value = state.logoUrl;
+    const arInput = document.getElementById('siteNameAr');
+    if (arInput) arInput.value = state.siteNameAr;
+    const enInput = document.getElementById('siteNameEn');
+    if (enInput) enInput.value = state.siteNameEn;
+    updateFloatWa();
+    renderThemeCards();
+  });
+
+  adsRef.on('value', snap => {
+    state.ads = snap.val() || {};
+    renderAllAds();
+    renderSlotsTable();
+  });
+
+  adminRef.on('value', async snap => {
+    const v = snap.val();
+    if (v && v.username && v.passwordHash) {
+      state.adminCreds = { user: v.username, passHash: v.passwordHash };
+    } else {
+      const defaultHash = await sha256('q2311');
+      state.adminCreds = { user: 'nam1231', passHash: defaultHash };
+      adminRef.set({ username: 'nam1231', passwordHash: defaultHash });
+    }
+  });
+
+  statsRef.on('value', snap => {
+    renderStatsTable(snap.val() || {});
+  });
+}
+
+function bumpVisits(pageNum) {
+  statsRef.child(`page${pageNum}`).transaction(cur => (cur || 0) + 1);
+}
+
+function renderStatsTable(stats) {
+  const el = document.getElementById('statsTable');
+  if (!el) return;
+  const pages = [
+    { key: 'page1', label_ar: 'الرئيسية', label_en: 'Home' },
+    { key: 'page2', label_ar: 'المصممون', label_en: 'Designers' },
+    { key: 'page3', label_ar: 'المصورون', label_en: 'Photographers' }
+  ];
+  el.innerHTML = pages.map(p => {
+    const v = stats[p.key] || 0;
+    const label = state.currentLang === 'ar' ? p.label_ar : p.label_en;
+    return `<div class="slot-item">
+      <div class="slot-header">
+        <span>${escapeHTML(label)}</span>
+        <span style="color:var(--primary);font-weight:700;">${v}</span>
+      </div>
+      <div class="slot-title">${v} ${t('visits')}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ================================================================
+   Hidden Admin
+   ================================================================ */
+function setupHiddenAdmin() {
+  const logo = document.getElementById('footerLogo');
+  let clicks = 0;
+  let timer = null;
+  logo.addEventListener('click', () => {
+    clicks++;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => { clicks = 0; }, 3000);
+    if (clicks >= 5) {
+      clicks = 0;
+      openLoginModal();
+      const rect = logo.getBoundingClientRect();
+      burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+    }
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+      e.preventDefault();
+      openLoginModal();
+    }
+  });
+}
+
+/* ================================================================
+   Login
+   ================================================================ */
+function openLoginModal() {
+  if (sessionStorage.getItem('takween_admin') === '1') {
+    openAdminPanel();
+    return;
+  }
+  document.getElementById('loginModal').classList.add('show');
+  document.getElementById('loginUser').focus();
+  document.getElementById('loginError').textContent = '';
+}
+function closeLoginModal() {
+  document.getElementById('loginModal').classList.remove('show');
+  document.getElementById('loginForm').reset();
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  if (Date.now() < state.loginLockedUntil) {
+    document.getElementById('loginError').textContent = t('locked');
+    return;
+  }
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const passHash = await sha256(pass);
+  if (user === state.adminCreds.user && passHash === state.adminCreds.passHash) {
+    sessionStorage.setItem('takween_admin', '1');
+    state.loginAttempts = 0;
+    closeLoginModal();
+    openAdminPanel();
+    toast(t('saved'), 'success');
+  } else {
+    state.loginAttempts++;
+    document.getElementById('loginError').textContent = t('wrongCreds');
+    if (state.loginAttempts >= 3) {
+      state.loginLockedUntil = Date.now() + 60000;
+      state.loginAttempts = 0;
+      document.getElementById('loginError').textContent = t('locked');
+    }
+  }
+}
+
+/* ================================================================
+   Admin Panel
+   ================================================================ */
+function openAdminPanel() {
+  document.getElementById('adminPanel').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('waNumber').value = state.whatsapp;
+  document.getElementById('logoUrl').value = state.logoUrl;
+  document.getElementById('siteNameAr').value = state.siteNameAr;
+  document.getElementById('siteNameEn').value = state.siteNameEn;
+  renderSlotsTable();
+  renderThemeCards();
+  updatePreview();
+}
+
+function adminLogout() {
+  sessionStorage.removeItem('takween_admin');
+  document.getElementById('adminPanel').classList.remove('show');
+  document.body.style.overflow = '';
+  toast(state.currentLang === 'ar' ? 'تم تسجيل الخروج' : 'Logged out', 'success');
+}
+
+function setupAdminTabs() {
+  document.querySelectorAll('.admin-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('section-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+}
+
+function getFormSlotKey() {
+  const page = document.getElementById('adPage').value;
+  const slot = document.getElementById('adSlot').value;
+  return `${page}_${slot}`;
+}
+
+function updatePreview() {
+  const card = document.getElementById('previewCard');
+  if (!card) return;
+  const titleInput = document.getElementById('adTitle');
+  const descInput = document.getElementById('adDescription');
+  if (!titleInput) return;
+  const title = titleInput.value.trim();
+  const desc = descInput.value.trim();
+  const slotKey = getFormSlotKey();
+  const ad = title ? { title, description: desc, isEmpty: false } : null;
+  card.classList.toggle('empty', !ad);
+  card.innerHTML = buildAdHTML(slotKey, ad);
+}
+
+async function saveAd(e) {
+  e.preventDefault();
+  if (sessionStorage.getItem('takween_admin') !== '1') return;
+  const title = document.getElementById('adTitle').value.trim();
+  const desc = document.getElementById('adDescription').value.trim();
+  const lang = document.querySelector('input[name="adLang"]:checked').value;
+  const slotKey = getFormSlotKey();
+  if (!title) { toast(state.currentLang === 'ar' ? 'العنوان مطلوب' : 'Title required', 'error'); return; }
+  await adsRef.child(slotKey).set({
+    title, description: desc, lang, isEmpty: false, createdAt: Date.now()
+  });
+  toast(t('saved'), 'success');
+  const r = document.getElementById('adForm').getBoundingClientRect();
+  burstSparkles(r.left + r.width / 2, r.top + 100, 20);
+  document.getElementById('adForm').reset();
+  updatePreview();
+}
+
+async function emptySlot() {
+  if (sessionStorage.getItem('takween_admin') !== '1') return;
+  const slotKey = getFormSlotKey();
+  await adsRef.child(slotKey).set({ isEmpty: true, createdAt: Date.now() });
+  toast(t('deleted'), 'success');
+  document.getElementById('adForm').reset();
+  updatePreview();
+}
+
+function editSlot(slotKey) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelector('.admin-tab[data-tab="add"]').classList.add('active');
+  document.getElementById('section-add').classList.add('active');
+  const ad = state.ads[slotKey] || {};
+  document.getElementById('adTitle').value = ad.title || '';
+  document.getElementById('adDescription').value = ad.description || '';
+  const langRadio = document.querySelector(`input[name="adLang"][value="${ad.lang || 'ar'}"]`);
+  if (langRadio) langRadio.checked = true;
+  const [page, slot] = slotKey.split('_');
+  document.getElementById('adPage').value = page;
+  document.getElementById('adSlot').value = slot;
+  updatePreview();
+}
+
+async function deleteSlot(slotKey) {
+  if (sessionStorage.getItem('takween_admin') !== '1') return;
+  await adsRef.child(slotKey).set({ isEmpty: true, createdAt: Date.now() });
+  toast(t('deleted'), 'success');
+}
+
+function renderSlotsTable() {
+  const el = document.getElementById('slotsTable');
+  if (!el) return;
+  el.innerHTML = SLOT_KEYS.map(key => {
+    const ad = state.ads[key];
+    const isEmpty = !ad || ad.isEmpty || !ad.title;
+    const slotNum = key.endsWith('slot1') ? 1 : 2;
+    const pageLabel = pageNameOf(key);
+    const title = isEmpty ? `— ${t('empty')} —` : escapeHTML(ad.title);
+    return `<div class="slot-item">
+      <div class="slot-header">
+        <span>${pageLabel} · ${state.currentLang === 'ar' ? 'مربع' : 'Slot'} ${slotNum}</span>
+        <span class="slot-status ${isEmpty ? 'empty' : 'filled'}">${isEmpty ? t('empty') : t('filled')}</span>
+      </div>
+      <div class="slot-title">${title}</div>
+      <div class="slot-actions">
+        <button class="btn-edit" onclick="editSlot('${key}')"><i class="ti ti-edit"></i> ${t('edit')}</button>
+        <button class="btn-delete" onclick="deleteSlot('${key}')"><i class="ti ti-trash"></i> ${t('delete')}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function saveCreds(e) {
+  e.preventDefault();
+  if (sessionStorage.getItem('takween_admin') !== '1') return;
+  const curPass = document.getElementById('curPass').value;
+  const newUser = document.getElementById('newUser').value.trim();
+  const newPass = document.getElementById('newPass').value;
+  const confirmPass = document.getElementById('confirmPass').value;
+  const curHash = await sha256(curPass);
+  if (curHash !== state.adminCreds.passHash) { toast(t('wrongPass'), 'error'); return; }
+  if (newPass !== confirmPass) { toast(t('passMismatch'), 'error'); return; }
+  if (!newUser || newPass.length < 4) {
+    toast(state.currentLang === 'ar' ? 'بيانات غير صالحة' : 'Invalid input', 'error');
+    return;
+  }
+  const newHash = await sha256(newPass);
+  await adminRef.set({ username: newUser, passwordHash: newHash });
+  toast(t('credsUpdated'), 'success');
+  document.getElementById('credsForm').reset();
+}
+
+async function saveSiteSettings(e) {
+  e.preventDefault();
+  if (sessionStorage.getItem('takween_admin') !== '1') return;
+  const wa = document.getElementById('waNumber').value.trim().replace(/\D/g, '');
+  const logo = document.getElementById('logoUrl').value.trim();
+  const ar = document.getElementById('siteNameAr').value.trim();
+  const en = document.getElementById('siteNameEn').value.trim();
+  await settingsRef.update({
+    whatsapp: wa || DEFAULT_WHATSAPP,
+    logoUrl: logo || LOGO_URL,
+    siteName_ar: ar || 'تكوين الإبداع',
+    siteName_en: en || 'Takween Al-Ibdaa'
+  });
+  toast(t('settingsSaved'), 'success');
+}
+
+/* ================================================================
+   Console Warning
+   ================================================================ */
+function consoleWarn() {
+  console.log("%c⚠️ تحذير", "color: #c92a2a; font-size: 40px; font-weight: bold;");
+  console.log("%cهذه أداة مخصصة للمطورين.", "font-size: 16px; color: #C9A227;");
+  console.log("%cلا تلصق هنا أي كود إلا إذا كنت تفهم ماذا تفعل.", "font-size: 14px;");
+  console.log("%c— تكوين الإبداع · MMXXVI —", "font-size: 12px; color: #C9A227; letter-spacing: 3px;");
+}
+
+/* ================================================================
+   Boot
+   ================================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  consoleWarn();
+  applyLogo();
+  applyTheme(state.currentTheme);
+  applyLang();
+  setupNav();
+  setupProgressBar();
+  setupHiddenAdmin();
+  setupAdminTabs();
+  setupThemeMenu();
+  setupFirebaseListeners();
+
+  document.getElementById('langToggle').addEventListener('click', toggleLang);
+  document.getElementById('loginForm').addEventListener('submit', handleLogin);
+  document.getElementById('adForm').addEventListener('submit', saveAd);
+  document.getElementById('credsForm').addEventListener('submit', saveCreds);
+  document.getElementById('siteForm').addEventListener('submit', saveSiteSettings);
+  document.getElementById('saveDefaultTheme').addEventListener('click', saveDefaultTheme);
+
+  ['adTitle','adDescription','adPage','adSlot'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', updatePreview);
+      el.addEventListener('change', updatePreview);
+    }
+  });
+
+  document.getElementById('headerLogo').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  bumpVisits(1);
+
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1500);
+  setTimeout(observeCards, 1700);
+
+  document.getElementById('loginModal').addEventListener('click', (e) => {
+    if (e.target.id === 'loginModal') closeLoginModal();
+  });
+
+  if (sessionStorage.getItem('takween_admin') === '1') {
+    setTimeout(() => openAdminPanel(), 800);
+  }
+});
+
+window.editSlot = editSlot;
+window.deleteSlot = deleteSlot;
+window.adminLogout = adminLogout;
+window.emptySlot = emptySlot;
+window.closeLoginModal = closeLoginModal;
+</script>
+
+</body>
+</html>
